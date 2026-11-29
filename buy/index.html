@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="Explore the PRIME presale purchase flow. A calculator-first design preview with illustrative rates and payments disabled.">
+  <title>Buy $PRIME — Presale Preview</title>
+  <link rel="icon" href="../assets/favicon.webp">
+  <link rel="preload" href="../assets/normalidad-compact.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../buy.css">
+  <script src="../config.js" defer></script>
+  <script src="../checkout.js" defer></script>
+</head>
+<body class="buy-page">
+  <a class="buy-skip" href="#calculator">Skip to calculator</a>
+  <div class="buy-preview"><span>DESIGN PREVIEW</span><span>Payments disabled</span></div>
+  <header class="buy-header">
+    <a class="buy-brand" href="../index.html" aria-label="PRIME token home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>TOKEN</span></a>
+    <a class="buy-back" href="../index.html">Back to the experience</a>
+  </header>
+  <main>
+    <section class="buy-stage" aria-labelledby="buy-title">
+      <div class="buy-story">
+        <div class="buy-story-heading">
+          <p class="buy-eyebrow">THE $PRIME PRESALE</p>
+          <h1 id="buy-title">YOUR NEXT<br><span>BIG SIP.</span></h1>
+          <p class="buy-intro">Pick your amount. See your $PRIME.<br>A fresh perspective on what comes next.</p>
+        </div>
+        <div class="buy-product" aria-hidden="true">
+          <span class="buy-product-ghost">PRIME</span>
+          <span class="buy-product-edge">A NEW KIND OF ENERGY</span>
+          <span class="buy-product-shadow"></span>
+          <img class="buy-bottle-back" src="../assets/bottle-blue-cutout.webp" width="280" height="700" alt="" decoding="async">
+          <img class="buy-bottle-front" src="../assets/bottle-lime-cutout.webp" width="280" height="700" alt="" decoding="async">
+          <span class="buy-product-caption"><span>FRESH ENERGY.</span><span>NEW POSSIBILITIES.</span></span>
+        </div>
+        <p class="buy-side-note">An independent token concept. Not affiliated with PRIME Hydration.</p>
+      </div>
+      <div class="buy-workspace" id="calculator">
+        <div class="buy-card">
+          <div class="buy-card-top"><p class="buy-eyebrow">BUY $PRIME</p><span class="buy-badge">PREVIEW</span></div>
+          <div class="buy-step-line"><span id="step-one" class="is-current">Calculate</span><i aria-hidden="true"></i><span id="step-two">Review</span></div>
+          <form id="buy-form" novalidate>
+            <h2>Start with your amount.</h2>
+            <p id="link-notice" class="buy-link-notice" role="status" hidden></p>
+            <div class="buy-rate"><div><span>EXAMPLE PRICE</span><small>Per $PRIME token</small></div><strong id="token-price">$0.005</strong></div>
+            <fieldset class="buy-currencies"><legend>Pay with</legend><div class="buy-currency-list">
+              <button class="buy-currency is-active" type="button" data-currency="USDC" aria-pressed="true"><span class="currency-mark currency-usdc" aria-hidden="true">$</span>USDC</button>
+              <button class="buy-currency" type="button" data-currency="USDT" aria-pressed="false"><span class="currency-mark currency-usdt" aria-hidden="true">₮</span>USDT</button>
+              <button class="buy-currency" type="button" data-currency="SOL" aria-pressed="false"><span class="currency-sol" aria-hidden="true"><i></i><i></i><i></i></span>SOL</button>
+            </div></fieldset>
+            <label class="buy-amount-label" for="pay-amount"><span>You pay</span><span id="amount-bounds">$25–$10,000 equivalent</span></label>
+            <div class="buy-input-shell"><input id="pay-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" maxlength="24" aria-describedby="amount-error rate-note link-notice"><span id="pay-symbol">USDC</span></div>
+            <div class="buy-presets" aria-label="Choose a dollar amount"><button type="button" data-usd="100">$100</button><button type="button" data-usd="250">$250</button><button type="button" data-usd="500">$500</button><button type="button" data-usd="1000">$1,000</button></div>
+            <p class="buy-error" id="amount-error" role="status"></p>
+            <div class="buy-receive"><div><span>YOUR $PRIME ALLOCATION</span><strong id="receive-amount" aria-live="polite" aria-atomic="true">20,000</strong></div><span class="buy-receive-unit">$PRIME</span></div>
+            <div class="buy-summary"><span>Network <strong data-checkout-network>Solana</strong></span><span>Value <strong id="usd-value">$100.00</strong></span></div>
+            <button class="buy-primary" id="review-button" type="submit">Review purchase</button>
+            <p class="buy-rate-note" id="rate-note">Illustrative rates. This preview cannot accept payments.</p>
+          </form>
+          <section id="purchase-review" hidden aria-labelledby="review-title">
+            <h2 id="review-title" tabindex="-1">Your purchase preview.</h2>
+            <p class="review-intro">Here’s how the payment step will look once the sale details are confirmed.</p>
+            <dl class="review-total"><div><dt>You pay</dt><dd id="review-pay"></dd></div><div><dt>You receive</dt><dd id="review-receive"></dd></div><div><dt>Network</dt><dd data-checkout-network>Solana</dd></div></dl>
+            <div class="demo-payment"><div class="demo-qr"><img src="../assets/payment-demo.svg" width="150" height="150" alt="Demo QR containing the text: PRIME DESIGN PREVIEW — DO NOT SEND FUNDS"></div><div><span class="buy-badge">DEMO ONLY</span><h3>Payment details<br>coming soon.</h3><p>This QR contains preview text. It is not a wallet address.</p></div></div>
+            <div class="demo-reference"><span>Demo reference</span><code>DEMO-NOT-A-PAYMENT-ADDRESS</code><button type="button" id="copy-reference">Copy demo reference</button><p id="copy-message" role="status"></p></div>
+            <p class="review-notice">Do not send funds. The receiving address, final price and sale terms have not been supplied.</p>
+            <button type="button" class="buy-primary" id="edit-purchase">Edit amount</button>
+          </section>
+        </div>
+        <p class="buy-card-caption"><span>ONE CLEAR FLOW.</span><span>EVERY DETAIL UP FRONT.</span></p>
+      </div>
+    </section>
+    <section class="buy-how" aria-labelledby="how-title">
+      <div class="buy-section-heading"><p class="buy-eyebrow">A SIMPLE START</p><h2 id="how-title">THREE STEPS.<br>ALL PRIME.</h2></div>
+      <div class="buy-how-grid">
+        <article><span class="how-word">CHOOSE.</span><h3>Find your amount</h3><p>Choose a payment token and see the estimated $PRIME allocation before you proceed.</p></article>
+        <article><span class="how-word">CHECK.</span><h3>Review the details</h3><p>Confirm the amount, network and published sale terms. The current checkout is a demo.</p></article>
+        <article><span class="how-word">GO.</span><h3>Follow launch instructions</h3><p>Payment and claim instructions will appear when the final sale setup is ready.</p></article>
+      </div>
+    </section>
+    <section class="buy-faq" aria-labelledby="faq-title"><div><p class="buy-eyebrow">BEFORE YOU BEGIN</p><h2 id="faq-title">GOOD<br>TO KNOW.</h2></div><div class="buy-faq-items">
+      <details><summary>Can I buy tokens right now?<span aria-hidden="true">+</span></summary><p>No. This is a design preview. The calculator works with example values, and the checkout cannot receive or process funds.</p></details>
+      <details><summary>Are these the final price and network?<span aria-hidden="true">+</span></summary><p>No. The <span data-checkout-price>$0.005</span> token price, <span data-checkout-network>Solana</span> network and payment options demonstrate the intended flow. The project owner must confirm the launch terms.</p></details>
+      <details><summary>What does the QR code do?<span aria-hidden="true">+</span></summary><p>It displays a preview-only message. It contains no receiving wallet address or payment request.</p></details>
+      <details><summary>Is this affiliated with PRIME Hydration?<span aria-hidden="true">+</span></summary><p>This is an independent token concept. It is not presented as an official product or endorsement of PRIME Hydration, Logan Paul or KSI.</p></details>
+    </div></section>
+  </main>
+  <footer class="buy-footer"><a class="buy-brand" href="../index.html" aria-label="PRIME token home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>TOKEN</span></a><p>Independent token concept. Product imagery belongs to its respective owner.<br>Presale terms are illustrative. No payments are collected.</p><a href="../index.html#faq">Explore the FAQ</a></footer>
+  <noscript><p class="buy-nojs">Enable JavaScript to use the calculator. This preview never accepts payments.</p></noscript>
+</body>
+</html>
