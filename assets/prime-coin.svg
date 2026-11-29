@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="$PRIME coin">
+  <defs>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4ff9a"/>
+      <stop offset="45%" stop-color="#d5f82c"/>
+      <stop offset="100%" stop-color="#9bc40f"/>
+    </linearGradient>
+    <linearGradient id="face" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#1a2214"/>
+      <stop offset="100%" stop-color="#0d120a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="112" fill="url(#rim)"/>
+  <circle cx="120" cy="120" r="98" fill="url(#face)"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="#d5f82c" stroke-width="2" opacity=".55"/>
+  <circle cx="120" cy="120" r="78" fill="none" stroke="#d5f82c" stroke-width="1" opacity=".28" stroke-dasharray="4 6"/>
+  <text x="120" y="108" text-anchor="middle" fill="#d5f82c" font-family="Arial Narrow, Impact, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="1">$PRIME</text>
+  <text x="120" y="142" text-anchor="middle" fill="#f7ffe0" font-family="Arial, sans-serif" font-size="14" letter-spacing="4" opacity=".85">TOKEN</text>
+  <path d="M48 120h16M176 120h16M120 48v16M120 176v16" stroke="#d5f82c" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</svg>

@@ -224,10 +224,10 @@
   updateQuick();
 
   const flavourDescriptions = {
-    lime: ['LEMON LIME.', 'Bright, unmistakable and full of personality.'],
-    blue: ['BLUE RASPBERRY.', 'A cooler perspective. The same bold attitude.'],
-    pink: ['STRAWBERRY WATERMELON.', 'A vibrant expression for those who stand out.'],
-    ice: ['ICE POP.', 'An iconic mix of colour, nostalgia and energy.']
+    lime: ['LIME WAVE.', 'The signature $PRIME colour — built for the coin, not a can.'],
+    blue: ['BLUE CHARGE.', 'A cooler signal for the same crypto attitude.'],
+    pink: ['PINK PULSE.', 'A bold accent for a token that stands out.'],
+    ice: ['ICE SHIFT.', 'Fresh edge for the next side of $PRIME.']
   };
   const flavourCards = $$('.flavour-card');
   flavourCards.forEach(card => card.addEventListener('click', () => {
