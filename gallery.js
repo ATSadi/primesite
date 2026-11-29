@@ -118,7 +118,7 @@
   }
 
   function applyFilter(filter) {
-    if (dialog.open || !['all', 'prime', 'beast'].includes(filter)) return;
+    if (dialog.open || !['all', 'faces', 'beast'].includes(filter)) return;
     currentFilter = filter;
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === filter)));
     cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.gallerySource !== filter; });
@@ -340,5 +340,5 @@
   if (typeof MutationObserver === 'function') new MutationObserver(stopRailMotion).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
   window.addEventListener('pagehide', () => { if (dialog.open || scrollLock) closeDialog(false); });
   const initialFilter = filters.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.galleryFilter;
-  applyFilter(['all', 'prime', 'beast'].includes(initialFilter) ? initialFilter : currentFilter);
+  applyFilter(['all', 'faces', 'beast'].includes(initialFilter) ? initialFilter : currentFilter);
 })();
