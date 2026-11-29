@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f8f2">
-  <meta name="description" content="Buy $PRIME coin — calculator-first crypto token presale preview. Not the drink. Payments disabled until launch.">
-  <title>Buy $PRIME Coin — Token Presale</title>
+  <meta name="description" content="Buy $PRIME on Solana. SOL-only presale preview with bonus tiers. Payments disabled until launch.">
+  <title>Buy $PRIME — Solana Presale</title>
   <link rel="icon" href="../assets/favicon.webp">
   <link rel="preload" href="../assets/normalidad-compact.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../buy.css">
@@ -14,81 +14,96 @@
 </head>
 <body class="buy-page">
   <a class="buy-skip" href="#calculator">Skip to calculator</a>
-  <div class="buy-preview"><span>$PRIME TOKEN PRESALE</span><span>Solana · Payments disabled</span></div>
+  <div class="buy-preview"><span>$PRIME · SOLANA ONLY</span><span>Payments disabled</span></div>
   <header class="buy-header">
-    <a class="buy-brand" href="../index.html" aria-label="$PRIME coin home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>$PRIME</span></a>
-    <a class="buy-back" href="../index.html">Back to the coin site</a>
+    <a class="buy-brand" href="../index.html" aria-label="$PRIME home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>TOKEN</span></a>
+    <a class="buy-back" href="../index.html">Back</a>
   </header>
   <main>
-    <section class="buy-stage" aria-labelledby="buy-title">
-      <div class="buy-story">
-        <div class="buy-story-heading">
-          <p class="buy-eyebrow">THE $PRIME TOKEN PRESALE</p>
-          <h1 id="buy-title">GET YOUR<br><span>$PRIME.</span></h1>
-          <p class="buy-intro">Pick your amount. See your token allocation.<br>Solana presale preview — payments disabled.</p>
-        </div>
-        <div class="buy-product" aria-hidden="true">
-          <span class="buy-product-ghost">$PRIME</span>
-          <span class="buy-product-edge">CRYPTO TOKEN PRESALE</span>
-          <span class="buy-product-shadow"></span>
-          <img class="buy-coin" src="../assets/prime-coin.svg" width="240" height="240" alt="" decoding="async">
-          <img class="buy-bottle-back" src="../assets/bottle-blue-cutout.webp" width="280" height="700" alt="" decoding="async">
-          <img class="buy-bottle-front" src="../assets/bottle-lime-cutout.webp" width="280" height="700" alt="" decoding="async">
-          <span class="buy-product-caption"><span>SOLANA TOKEN.</span><span>PRESALE PREVIEW.</span></span>
-        </div>
-        <p class="buy-side-note">Independent $PRIME token concept. Not affiliated with PRIME Hydration, Logan Paul or KSI.</p>
+    <section class="buy-stage buy-stage-slim" aria-labelledby="buy-title">
+      <div class="buy-story buy-story-slim">
+        <p class="buy-eyebrow">SOLANA PRESALE</p>
+        <h1 id="buy-title">BUY<br><span>$PRIME.</span></h1>
+        <p class="buy-intro">Pay with SOL. Bigger packs unlock bigger bonuses.</p>
+        <ul class="buy-bonus-legend" aria-label="SOL bonus tiers">
+          <li><strong>1 SOL</strong><span>+5% bonus</span></li>
+          <li><strong>3 SOL</strong><span>+15% bonus</span></li>
+          <li><strong>5 SOL</strong><span>+50% bonus</span></li>
+        </ul>
       </div>
       <div class="buy-workspace" id="calculator">
         <div class="buy-card">
           <div class="buy-card-top"><p class="buy-eyebrow">BUY $PRIME</p><span class="buy-badge">PREVIEW</span></div>
           <div class="buy-step-line"><span id="step-one" class="is-current">Calculate</span><i aria-hidden="true"></i><span id="step-two">Review</span></div>
           <form id="buy-form" novalidate>
-            <h2>Start with your amount.</h2>
+            <h2>Choose your SOL pack.</h2>
             <p id="link-notice" class="buy-link-notice" role="status" hidden></p>
-            <div class="buy-rate"><div><span>EXAMPLE PRICE</span><small>Per $PRIME token</small></div><strong id="token-price">$0.005</strong></div>
-            <fieldset class="buy-currencies"><legend>Pay with</legend><div class="buy-currency-list">
-              <button class="buy-currency is-active" type="button" data-currency="USDC" aria-pressed="true"><span class="currency-mark currency-usdc" aria-hidden="true">$</span>USDC</button>
-              <button class="buy-currency" type="button" data-currency="USDT" aria-pressed="false"><span class="currency-mark currency-usdt" aria-hidden="true">₮</span>USDT</button>
-              <button class="buy-currency" type="button" data-currency="SOL" aria-pressed="false"><span class="currency-sol" aria-hidden="true"><i></i><i></i><i></i></span>SOL</button>
-            </div></fieldset>
-            <label class="buy-amount-label" for="pay-amount"><span>You pay</span><span id="amount-bounds">$25–$10,000 equivalent</span></label>
-            <div class="buy-input-shell"><input id="pay-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" maxlength="24" aria-describedby="amount-error rate-note link-notice"><span id="pay-symbol">USDC</span></div>
-            <div class="buy-presets" aria-label="Choose a dollar amount"><button type="button" data-usd="100">$100</button><button type="button" data-usd="250">$250</button><button type="button" data-usd="500">$500</button><button type="button" data-usd="1000">$1,000</button></div>
+            <div class="buy-rate"><div><span>TOKEN PRICE</span><small>Per $PRIME</small></div><strong id="token-price">$0.005</strong></div>
+            <fieldset class="buy-bonuses">
+              <legend>SOL bonuses</legend>
+              <div class="buy-bonus-list" role="group" aria-label="Select a SOL bonus pack">
+                <button class="buy-bonus" type="button" data-sol="1" data-bonus="5" aria-pressed="false">
+                  <strong>1 SOL</strong><span>+5%</span><small>Bonus tokens</small>
+                </button>
+                <button class="buy-bonus is-active" type="button" data-sol="3" data-bonus="15" aria-pressed="true">
+                  <strong>3 SOL</strong><span>+15%</span><small>Bonus tokens</small>
+                </button>
+                <button class="buy-bonus" type="button" data-sol="5" data-bonus="50" aria-pressed="false">
+                  <strong>5 SOL</strong><span>+50%</span><small>Bonus tokens</small>
+                </button>
+              </div>
+            </fieldset>
+            <label class="buy-amount-label" for="pay-amount"><span>You pay</span><span id="amount-bounds">SOL on Solana</span></label>
+            <div class="buy-input-shell"><input id="pay-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3" maxlength="24" aria-describedby="amount-error rate-note link-notice bonus-live"><span id="pay-symbol">SOL</span></div>
             <p class="buy-error" id="amount-error" role="status"></p>
-            <div class="buy-receive"><div><span>YOUR $PRIME ALLOCATION</span><strong id="receive-amount" aria-live="polite" aria-atomic="true">20,000</strong></div><span class="buy-receive-unit">$PRIME</span></div>
-            <div class="buy-summary"><span>Network <strong data-checkout-network>Solana</strong></span><span>Value <strong id="usd-value">$100.00</strong></span></div>
+            <div class="buy-bonus-live" id="bonus-live" aria-live="polite"><span>ACTIVE BONUS</span><strong>+15%</strong></div>
+            <div class="buy-receive"><div><span>YOU RECEIVE</span><strong id="receive-amount" aria-live="polite" aria-atomic="true">103,500</strong></div><span class="buy-receive-unit">$PRIME</span></div>
+            <div class="buy-summary"><span>Network <strong data-checkout-network>Solana</strong></span><span>Value <strong id="usd-value">$450.00</strong></span></div>
             <button class="buy-primary" id="review-button" type="submit">Review purchase</button>
-            <p class="buy-rate-note" id="rate-note">Illustrative rates. This preview cannot accept payments.</p>
+            <p class="buy-rate-note" id="rate-note">Illustrative SOL rate. This preview cannot accept payments.</p>
           </form>
           <section id="purchase-review" hidden aria-labelledby="review-title">
-            <h2 id="review-title" tabindex="-1">Your purchase preview.</h2>
-            <p class="review-intro">Here’s how the payment step will look once the sale details are confirmed.</p>
-            <dl class="review-total"><div><dt>You pay</dt><dd id="review-pay"></dd></div><div><dt>You receive</dt><dd id="review-receive"></dd></div><div><dt>Network</dt><dd data-checkout-network>Solana</dd></div></dl>
-            <div class="demo-payment"><div class="demo-qr"><img src="../assets/payment-demo.svg" width="150" height="150" alt="Demo QR containing the text: PRIME DESIGN PREVIEW — DO NOT SEND FUNDS"></div><div><span class="buy-badge">DEMO ONLY</span><h3>Payment details<br>coming soon.</h3><p>This QR contains preview text. It is not a wallet address.</p></div></div>
-            <div class="demo-reference"><span>Demo reference</span><code>DEMO-NOT-A-PAYMENT-ADDRESS</code><button type="button" id="copy-reference">Copy demo reference</button><p id="copy-message" role="status"></p></div>
-            <p class="review-notice">Do not send funds. The receiving address, final price and sale terms have not been supplied.</p>
+            <h2 id="review-title" tabindex="-1">Purchase preview</h2>
+            <p class="review-intro">Demo only. No funds can be sent from this page.</p>
+            <dl class="review-total">
+              <div><dt>You pay</dt><dd id="review-pay"></dd></div>
+              <div><dt>Bonus</dt><dd id="review-bonus"></dd></div>
+              <div><dt>You receive</dt><dd id="review-receive"></dd></div>
+              <div><dt>Network</dt><dd data-checkout-network>Solana</dd></div>
+            </dl>
+            <div class="demo-payment">
+              <div class="demo-qr"><img src="../assets/payment-demo.svg" width="150" height="150" alt="Demo QR: DO NOT SEND FUNDS"></div>
+              <div><span class="buy-badge">DEMO ONLY</span><h3>Payment coming soon</h3><p>This QR is preview text only — not a wallet address.</p></div>
+            </div>
+            <p class="review-notice">Do not send funds. Final sale terms are not live yet.</p>
             <button type="button" class="buy-primary" id="edit-purchase">Edit amount</button>
           </section>
         </div>
-        <p class="buy-card-caption"><span>ONE CLEAR FLOW.</span><span>EVERY DETAIL UP FRONT.</span></p>
       </div>
     </section>
-    <section class="buy-how" aria-labelledby="how-title">
-      <div class="buy-section-heading"><p class="buy-eyebrow">A SIMPLE START</p><h2 id="how-title">THREE STEPS.<br>ONE COIN.</h2></div>
+    <section class="buy-how buy-how-slim" aria-labelledby="how-title">
+      <div class="buy-section-heading"><p class="buy-eyebrow">HOW IT WORKS</p><h2 id="how-title">THREE STEPS.</h2></div>
       <div class="buy-how-grid">
-        <article><span class="how-word">CHOOSE.</span><h3>Find your amount</h3><p>Choose a payment token and see the estimated $PRIME allocation before you proceed.</p></article>
-        <article><span class="how-word">CHECK.</span><h3>Review the details</h3><p>Confirm the amount, network and published sale terms. The current checkout is a demo.</p></article>
-        <article><span class="how-word">GO.</span><h3>Follow launch instructions</h3><p>Payment and claim instructions will appear when the final sale setup is ready.</p></article>
+        <article><span class="how-num">01</span><h3>Pick a SOL pack</h3><p>1, 3 or 5 SOL — higher packs unlock higher $PRIME bonuses.</p></article>
+        <article><span class="how-num">02</span><h3>Review allocation</h3><p>See your bonus and total $PRIME before anything is confirmed.</p></article>
+        <article><span class="how-num">03</span><h3>Wait for launch</h3><p>Real payment details appear when the sale goes live.</p></article>
       </div>
     </section>
-    <section class="buy-faq" aria-labelledby="faq-title"><div><p class="buy-eyebrow">BEFORE YOU BEGIN</p><h2 id="faq-title">GOOD<br>TO KNOW.</h2></div><div class="buy-faq-items">
-      <details><summary>Can I buy tokens right now?<span aria-hidden="true">+</span></summary><p>No. This is a design preview. The calculator works with example values, and the checkout cannot receive or process funds.</p></details>
-      <details><summary>Are these the final price and network?<span aria-hidden="true">+</span></summary><p>No. The <span data-checkout-price>$0.005</span> token price, <span data-checkout-network>Solana</span> network and payment options demonstrate the intended flow. The project owner must confirm the launch terms.</p></details>
-      <details><summary>What does the QR code do?<span aria-hidden="true">+</span></summary><p>It displays a preview-only message. It contains no receiving wallet address or payment request.</p></details>
-      <details><summary>Is this affiliated with PRIME Hydration?<span aria-hidden="true">+</span></summary><p>This is an independent token concept. It is not presented as an official product or endorsement of PRIME Hydration, Logan Paul or KSI.</p></details>
-    </div></section>
+    <section class="buy-faq" aria-labelledby="faq-title">
+      <div><p class="buy-eyebrow">FAQ</p><h2 id="faq-title">QUICK<br>ANSWERS.</h2></div>
+      <div class="buy-faq-items">
+        <details><summary>Can I buy right now?<span aria-hidden="true">+</span></summary><p>No. This is a preview. The calculator works, but payments are disabled.</p></details>
+        <details><summary>Why only SOL?<span aria-hidden="true">+</span></summary><p>This presale preview is Solana-only. Bonus tiers apply to 1, 3 and 5 SOL packs.</p></details>
+        <details><summary>How do bonuses work?<span aria-hidden="true">+</span></summary><p>1 SOL adds +5%, 3 SOL adds +15%, and 5 SOL adds +50% extra $PRIME on top of the base allocation.</p></details>
+        <details><summary>Is this affiliated with PRIME Hydration?<span aria-hidden="true">+</span></summary><p>No. Independent token concept — not endorsed by PRIME Hydration, Logan Paul or KSI.</p></details>
+      </div>
+    </section>
   </main>
-  <footer class="buy-footer"><a class="buy-brand" href="../index.html" aria-label="$PRIME coin home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>$PRIME</span></a><p>Independent $PRIME coin concept. Brand imagery is visual reference only — this page does not sell drinks.<br>Presale terms are illustrative. No payments are collected.</p><a href="../index.html#faq">Explore the FAQ</a></footer>
-  <noscript><p class="buy-nojs">Enable JavaScript to use the calculator. This preview never accepts payments.</p></noscript>
+  <footer class="buy-footer">
+    <a class="buy-brand" href="../index.html" aria-label="$PRIME home"><img src="../assets/prime-logo.webp" alt="PRIME" width="120" height="45"><span>TOKEN</span></a>
+    <p>Independent $PRIME token concept. Demo terms only — no payments collected.</p>
+    <a href="../index.html#faq">FAQ</a>
+  </footer>
+  <noscript><p class="buy-nojs">Enable JavaScript to use the calculator. Payments are never accepted here.</p></noscript>
 </body>
 </html>

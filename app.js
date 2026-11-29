@@ -155,22 +155,14 @@
     const index = Number(button.dataset.sceneJump);
     window.scrollTo({top: geometry.top + geometry.distance * index / 2, behavior: motion ? 'smooth' : 'instant'});
   }));
-  const motionButton = $('.motion-toggle');
-  function updateMotionControl() {
+  root.dataset.motion = motion ? 'on' : 'off';
+  reducedMotion.addEventListener('change', () => {
+    motion = !reducedMotion.matches;
     root.dataset.motion = motion ? 'on' : 'off';
-    motionButton.setAttribute('aria-pressed', String(!motion));
-    $('span', motionButton).textContent = motion ? 'MOTION ON' : 'MOTION OFF';
-    motionButton.setAttribute('aria-label', motion ? 'Turn decorative motion off' : 'Turn decorative motion on');
+    finishIntro();
+    measure();
     requestPaint();
-  }
-  motionButton.addEventListener('click', () => {
-    motion = !motion;
-    try { localStorage.setItem('prime-motion', motion ? 'on' : 'off'); } catch {}
-    if (!motion) finishIntro();
-    updateMotionControl();
   });
-  reducedMotion.addEventListener('change', () => { motion = !reducedMotion.matches; finishIntro(); updateMotionControl(); measure(); });
-  updateMotionControl();
   measure();
 
   // Sale tabs: the complete tab keyboard pattern, without hiding focusable content.
@@ -210,12 +202,13 @@
   }
   function updateQuick() {
     const raw = quickInput.value.trim();
-    quickQuote = quoteEngine ? quoteEngine.quote(raw, 'USDC', config) : {ok:false,error:'The calculator is temporarily unavailable. Please reload the page.'};
+    quickQuote = quoteEngine ? quoteEngine.quote(raw, 'SOL', config) : {ok:false,error:'The calculator is temporarily unavailable. Please reload the page.'};
     quickOutput.textContent = quickQuote.ok ? formatExactDecimal(quickQuote.tokens) : '—';
-    quickLink.href = quickQuote.ok ? `buy/?amount=${encodeURIComponent(quickQuote.amount)}&asset=USDC` : 'buy/';
+    quickLink.href = quickQuote.ok ? `buy/?amount=${encodeURIComponent(quickQuote.amount)}&asset=SOL` : 'buy/';
     quickLink.setAttribute('aria-disabled', String(!quickQuote.ok));
     quickInput.setAttribute('aria-invalid', String(!quickQuote.ok));
-    quickHelp.textContent = quickQuote.ok ? defaultQuickHelp : quickQuote.error;
+    const bonusNote = quickQuote.ok && quickQuote.bonusPercent ? ` Includes +${quickQuote.bonusPercent}% SOL pack bonus.` : '';
+    quickHelp.textContent = quickQuote.ok ? defaultQuickHelp + bonusNote : quickQuote.error;
     quickPresets.forEach(button => button.setAttribute('aria-pressed', String(quickQuote.ok && Number(button.dataset.amount) === Number(quickQuote.amount))));
   }
   quickLink.addEventListener('click', event => { if (!quickQuote.ok) { event.preventDefault(); quickInput.focus(); } });
