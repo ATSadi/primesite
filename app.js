@@ -223,23 +223,27 @@
   quickPresets.forEach(button => button.addEventListener('click', () => { quickInput.value = button.dataset.amount; updateQuick(); }));
   updateQuick();
 
-  const flavourDescriptions = {
-    lime: ['LIME WAVE.', 'The signature $PRIME colour — built for the coin, not a can.'],
-    blue: ['BLUE CHARGE.', 'A cooler signal for the same crypto attitude.'],
-    pink: ['PINK PULSE.', 'A bold accent for a token that stands out.'],
-    ice: ['ICE SHIFT.', 'Fresh edge for the next side of $PRIME.']
-  };
   const flavourCards = $$('.flavour-card');
-  flavourCards.forEach(card => card.addEventListener('click', () => {
-    flavourCards.forEach(item => { item.classList.toggle('is-selected', item === card); item.setAttribute('aria-pressed', String(item === card)); });
-    const description = flavourDescriptions[card.dataset.flavour];
-    const flavourColors = {lime:'#d5f82c',blue:'#95def3',pink:'#f4a6ca',ice:'#bedcf4'};
-    $('#energy').style.setProperty('--flavour-accent', flavourColors[card.dataset.flavour]);
-    const caption = $('#flavour-caption');
-    caption.replaceChildren();
-    const label = document.createElement('strong'); label.textContent = description[0];
-    caption.append(label, document.createTextNode(' ' + description[1]));
-  }));
+  if (flavourCards.length) {
+    const flavourDescriptions = {
+      lime: ['LIME WAVE.', 'Signature colour for the $PRIME identity.'],
+      blue: ['BLUE CHARGE.', 'A cooler signal for the same crypto attitude.'],
+      pink: ['PINK PULSE.', 'A bold accent for a token that stands out.'],
+      ice: ['ICE SHIFT.', 'Fresh edge for the next side of $PRIME.']
+    };
+    flavourCards.forEach(card => card.addEventListener('click', () => {
+      flavourCards.forEach(item => { item.classList.toggle('is-selected', item === card); item.setAttribute('aria-pressed', String(item === card)); });
+      const description = flavourDescriptions[card.dataset.flavour];
+      const flavourColors = {lime:'#d5f82c',blue:'#95def3',pink:'#f4a6ca',ice:'#bedcf4'};
+      const energy = $('#energy');
+      if (energy) energy.style.setProperty('--flavour-accent', flavourColors[card.dataset.flavour]);
+      const caption = $('#flavour-caption');
+      if (!caption || !description) return;
+      caption.replaceChildren();
+      const label = document.createElement('strong'); label.textContent = description[0];
+      caption.append(label, document.createTextNode(' ' + description[1]));
+    }));
+  }
 
   // SVG hit targets have explicit tap-highlight suppression; explanatory text stays selectable.
   const allocationColors = ['#d7f726','#83d8f3','#f39ac0','#ebe9de','#959c94'];
