@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#d7f726">
+  <meta name="theme-color" content="#003259">
   <meta name="description" content="Buy $PRIME — independent Solana token presale. Explore vision, mission, tokenomics, roadmap and a calculator-first purchase preview.">
   <meta property="og:title" content="$PRIME — Solana Token Presale">
   <meta property="og:description" content="Join the independent $PRIME token presale. Vision, tokenomics and roadmap in one place.">
@@ -13,10 +13,10 @@
   <link rel="icon" href="assets/favicon.webp" type="image/webp">
   <link rel="preload" href="assets/normalidad-compact.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/normalidad-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/bottle-lime-cutout.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/hero-founders.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="gallery.css">
-  <script>try{if(!location.hash&&!sessionStorage.getItem('prime-entered')&&localStorage.getItem('prime-motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-playing');window.primeIntroSafety=setTimeout(()=>document.documentElement.classList.remove('intro-playing'),1800)}}catch{}</script>
+  <link rel="stylesheet" href="beast.css">
   <script src="config.js" defer></script>
   <script src="checkout.js" defer></script>
   <script src="app.js" defer></script>
@@ -24,38 +24,38 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="brand-intro" aria-hidden="true"><img src="assets/prime-logo.webp" alt="" width="345" height="150"><span>$PRIME · SOLANA TOKEN</span></div>
-  <div class="announcement"><span>$PRIME TOKEN PRESALE · SOLANA</span><span class="announcement-note">DESIGN PREVIEW · DEMO TERMS</span></div>
+  <div class="announcement"><span>SOLANA PRESALE — 1 SOL +5% · 3 SOL +15% · 5 SOL +50%</span></div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="$PRIME home"><img src="assets/prime-logo.webp" alt="PRIME" width="345" height="150"><span>TOKEN</span></a>
     <nav class="desktop-nav" aria-label="Main navigation"><a href="#presale">PRESALE</a><a href="#about">VISION</a><a href="#tokenomics">TOKENOMICS</a><a href="#roadmap">ROADMAP</a><a href="#faq">FAQ</a></nav>
-    <div class="header-actions"><a class="button button-black header-buy" href="buy/">BUY $PRIME</a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></div>
+    <div class="header-actions">
+      <div class="header-capsule">
+        <a class="header-join" href="#presale">JOIN</a>
+        <a class="header-buy nav-buy-shiny" href="buy/"><span class="nav-buy-shiny__label">BUY</span></a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#presale">PRESALE</a><a href="#about">VISION</a><a href="#faces">FACES</a><a href="#tokenomics">TOKENOMICS</a><a href="#roadmap">ROADMAP</a><a href="#faq">FAQ</a><span>$PRIME · SOLANA TOKEN PRESALE</span></nav>
   </header>
   <main id="main">
     <section class="hero-thread" id="top" aria-label="Introducing the $PRIME token">
       <div class="hero-stage">
-        <div class="hero-scene scene-lime is-active" data-scene="0">
-          <div class="scene-wash"></div><div class="scene-slice" aria-hidden="true"></div><div class="hero-ghost" aria-hidden="true">$PRIME</div>
-          <div class="hero-copy"><p class="eyebrow">SOLANA TOKEN PRESALE</p><h1>$PRIME<br>TOKEN<span class="hero-period">.</span></h1><p class="hero-description">An independent crypto token with bold culture.<br>Join the $PRIME presale preview.</p></div>
-          <div class="bottle-stage" aria-hidden="true"><div class="product-light"></div><div class="product-plinth"></div><img class="hero-bottle bottle-left" src="assets/bottle-blue-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-right" src="assets/bottle-pink-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-main" src="assets/bottle-lime-cutout.webp" alt="" width="280" height="700" fetchpriority="high"><div class="bottle-shadow"></div></div>
-          <div class="scene-signature" aria-hidden="true"><div><span>ON SOLANA</span><strong>THE TOKEN.</strong></div></div>
+        <div class="hero-poster">
+          <picture>
+            <source media="(max-width:767px)" srcset="assets/hero-founders-mobile.webp">
+            <img src="assets/hero-founders.webp" alt="Logan Paul and KSI, founders of PRIME, in a campaign look used as the $PRIME token hero" width="1376" height="768" fetchpriority="high">
+          </picture>
+          <div class="hero-poster-fade" aria-hidden="true"></div>
+          <div class="hero-poster-copy">
+            <p class="hero-kicker">FOUNDERS · LOGAN PAUL × KSI</p>
+            <h1>$PRIME TOKEN</h1>
+            <div class="hero-cta-row">
+              <a class="btn-beast btn-beast-pink" href="buy/">Buy $PRIME</a>
+              <a class="btn-beast btn-beast-ghost" href="#tokenomics">Tokenomics</a>
+            </div>
+            <p>Independent community token — visual culture only, not an official endorsement.</p>
+          </div>
         </div>
-        <div class="hero-scene scene-blue" data-scene="1" aria-hidden="true">
-          <div class="scene-wash"></div><div class="scene-slice" aria-hidden="true"></div><div class="hero-ghost" aria-hidden="true">TOKEN</div>
-          <div class="hero-copy"><p class="eyebrow">PRESALE PREVIEW</p><div class="hero-headline">GET<br>IN<span class="hero-period">.</span></div><p class="hero-description">Calculate your $PRIME allocation.<br>Clear terms. Real crypto flow.</p></div>
-          <div class="bottle-stage" aria-hidden="true"><div class="product-light"></div><div class="product-plinth"></div><img class="hero-bottle bottle-left" src="assets/bottle-lime-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-right" src="assets/bottle-blue-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-main" src="assets/bottle-ice-cutout.webp" alt="" width="280" height="700"><div class="bottle-shadow"></div></div>
-          <div class="scene-signature" aria-hidden="true"><div><span>ALLOCATION READY</span><strong>$PRIME.</strong></div></div>
-        </div>
-        <div class="hero-scene scene-pink" data-scene="2" aria-hidden="true">
-          <div class="scene-wash"></div><div class="scene-slice" aria-hidden="true"></div><div class="hero-ghost" aria-hidden="true">HOLD</div>
-          <div class="hero-copy"><p class="eyebrow">VISION · TOKENOMICS · ROADMAP</p><div class="hero-headline">GO<br>BIG<span class="hero-period">.</span></div><p class="hero-description">Everything a token launch needs,<br>built into one clear experience.</p></div>
-          <div class="bottle-stage" aria-hidden="true"><div class="product-light"></div><div class="product-plinth"></div><img class="hero-bottle bottle-left" src="assets/bottle-red-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-right" src="assets/bottle-ice-cutout.webp" alt="" width="280" height="700"><img class="hero-bottle bottle-main" src="assets/bottle-pink-cutout.webp" alt="" width="280" height="700"><div class="bottle-shadow"></div></div>
-          <div class="scene-signature" aria-hidden="true"><div><span>PRESALE READY</span><strong>BUY IN.</strong></div></div>
-        </div>
-        <div class="hero-actions"><a class="button button-black button-large hero-buy" href="buy/"><span class="purchase-stripes" aria-hidden="true"><i></i><i></i><i></i></span><span>BUY $PRIME</span></a><a class="text-link" href="#presale">OPEN THE PRESALE</a></div>
-        <div class="hero-toolbar"><span class="scroll-cue"><i aria-hidden="true"></i>SCROLL THE SCENES</span><div class="scene-switcher" role="group" aria-label="Hero colour scenes"><button type="button" data-scene-jump="0" aria-label="Show lime scene" aria-pressed="true"><span></span>LIME</button><button type="button" data-scene-jump="1" aria-label="Show ice scene" aria-pressed="false"><span></span>ICE</button><button type="button" data-scene-jump="2" aria-label="Show pink scene" aria-pressed="false"><span></span>PINK</button></div></div>
-        <div class="hero-progress" aria-hidden="true"><span></span></div>
       </div>
     </section>
     <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>$PRIME TOKEN</span><span class="ticker-star">✳</span><span>SOLANA PRESALE</span><span class="ticker-star">✳</span><span>TOKENOMICS LIVE</span><span class="ticker-star">✳</span><span>$PRIME TOKEN</span><span class="ticker-star">✳</span><span>SOLANA PRESALE</span><span class="ticker-star">✳</span><span>TOKENOMICS LIVE</span><span class="ticker-star">✳</span></div></div>
@@ -81,16 +81,16 @@
     </section>
 
     <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="about-visual"><img src="assets/founders-header.webp" alt="Logan Paul in a PRIME brand campaign used as visual culture for the $PRIME token" width="1600" height="784" loading="lazy" decoding="async"><div class="about-visual-caption"><span>LOGAN PAUL · KSI</span><strong>CULTURE<br>MEETS CRYPTO.</strong><span>INDEPENDENT $PRIME TOKEN</span></div></div>
+      <div class="about-visual"><img src="assets/founders-blue.webp" alt="KSI and Logan Paul, founders of PRIME, used as visual culture for the $PRIME token" width="1280" height="720" loading="lazy" decoding="async"><div class="about-visual-caption"><span>LOGAN PAUL · KSI</span><strong>CULTURE<br>MEETS CRYPTO.</strong><span>INDEPENDENT $PRIME TOKEN</span></div></div>
       <div class="about-copy section-space"><div class="reveal"><p class="eyebrow">ABOUT THE TOKEN</p><h2 id="about-title">BUILT FOR<br>THE <span>CHAIN.</span></h2></div><div class="about-editorial reveal"><p class="lead">$PRIME is an independent Solana token.</p><p>It takes visual cues from a world of bold culture — including campaign energy around Logan Paul and KSI — and turns that attitude into a clear crypto presale experience.</p><dl class="manifesto"><div><dt>VISION</dt><dd>A recognisable on-chain identity with fearless culture, community momentum and a token people actually understand.</dd></div><div><dt>MISSION</dt><dd>Deliver a transparent launch: simple presale flow, published allocations, and a roadmap the community can follow.</dd></div><div><dt>NETWORK</dt><dd>Solana-only. Buy with SOL and unlock bonus tiers at 1, 3 and 5 SOL.</dd></div></dl></div></div>
     </section>
 
     <section class="faces-section section-space" id="faces" aria-labelledby="faces-title">
       <div class="section-top reveal"><div><p class="eyebrow">CULTURE BEHIND THE TOKEN</p><h2 id="faces-title">LOGAN PAUL.<br>KSI.</h2></div><p>Three distinct campaign frames.<br>Visual culture only — not a project endorsement.</p></div>
       <div class="faces-grid reveal">
-        <figure class="face-shot"><img src="assets/gallery-prime-summer.webp" alt="Logan Paul in the PRIME Summer Pop campaign" width="560" height="936" loading="lazy" decoding="async"><figcaption><span>LOGAN PAUL</span><strong>SUMMER POP</strong></figcaption></figure>
-        <figure class="face-shot face-duo"><img src="assets/gallery-founders.webp" alt="Logan Paul and KSI together in a founders campaign" width="720" height="720" loading="lazy" decoding="async"><figcaption><span>LOGAN PAUL × KSI</span><strong>FOUNDERS</strong></figcaption></figure>
-        <figure class="face-shot"><img src="assets/gallery-prime-shake.webp" alt="KSI and Logan Paul holding PRIME Shake cans" width="560" height="936" loading="lazy" decoding="async"><figcaption><span>KSI × LOGAN PAUL</span><strong>SHAKE DROP</strong></figcaption></figure>
+        <figure class="face-shot face-duo"><img src="assets/face-blue.webp" alt="KSI and Logan Paul back to back with PRIME drinks" width="900" height="620" loading="lazy" decoding="async"><figcaption><span>KSI × LOGAN PAUL</span><strong>FOUNDERS</strong></figcaption></figure>
+        <figure class="face-shot face-duo"><img src="assets/face-pink.webp" alt="KSI and Logan Paul sharing a PRIME moment" width="900" height="620" loading="lazy" decoding="async"><figcaption><span>LOGAN PAUL × KSI</span><strong>THE PAIR</strong></figcaption></figure>
+        <figure class="face-shot face-duo"><img src="assets/face-studio.webp" alt="Logan Paul and KSI holding PRIME bottles in studio" width="900" height="620" loading="lazy" decoding="async"><figcaption><span>BOTH FOUNDERS</span><strong>CAMPAIGN</strong></figcaption></figure>
       </div>
       <p class="faces-note">Independent $PRIME token concept. Logan Paul, KSI and PRIME Hydration are not affiliated with or endorsing this project.</p>
     </section>

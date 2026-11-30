@@ -53,22 +53,11 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) closeMenu(true); });
   document.addEventListener('click', event => { if (!menu.hidden && !event.target.closest('.site-header')) closeMenu(); });
 
-  // One scroll source supports touch, wheel, keyboard, scrollbar dragging and anchors.
-  // Only transforms/opacity change inside the three prepared hero compositions.
   const thread = $('.hero-thread');
   const stage = $('.hero-stage');
   const scenes = $$('.hero-scene');
-  const sceneCopies = scenes.map(scene => $('.hero-copy', scene));
-  const bottleStages = scenes.map(scene => $('.bottle-stage', scene));
-  const primaryBottles = scenes.map(scene => $('.bottle-main', scene));
-  const leftBottles = scenes.map(scene => $('.bottle-left', scene));
-  const rightBottles = scenes.map(scene => $('.bottle-right', scene));
-  const signatures = scenes.map(scene => $('.scene-signature', scene));
-  const slices = scenes.map(scene => $('.scene-slice', scene));
-  const ghosts = scenes.map(scene => $('.hero-ghost', scene));
-  const sceneButtons = $$('[data-scene-jump]');
-  const progressBar = $('.hero-progress span');
   const stickyBuy = $('.mobile-buy-bar');
+  const hasScenes = Boolean(thread && stage && scenes.length);
   let geometry = {top: 0, distance: 1, height: 1, compact: false};
   let target = 0, current = 0, frame = 0, lastFrame = 0, active = -1;
   let inHero = true;
@@ -79,15 +68,28 @@
       if (wasFocused) $('.desktop-nav a')?.focus();
     }
     const header = $('.site-header').offsetHeight;
+    geometry.compact = window.innerWidth <= 600;
+    if (!hasScenes) {
+      onScroll();
+      return;
+    }
     geometry.top = thread.getBoundingClientRect().top + window.scrollY - header;
     geometry.height = thread.offsetHeight;
     geometry.distance = Math.max(1, geometry.height - stage.offsetHeight);
-    geometry.compact = window.innerWidth <= 600;
     onScroll();
   }
   function paint(p) {
-    // Hold each finished composition, then make a short, reversible transition.
-    // The native scroll position remains the sole source of truth for every input method.
+    if (!hasScenes) return;
+    const sceneCopies = scenes.map(scene => $('.hero-copy', scene));
+    const bottleStages = scenes.map(scene => $('.bottle-stage', scene));
+    const primaryBottles = scenes.map(scene => $('.bottle-main', scene));
+    const leftBottles = scenes.map(scene => $('.bottle-left', scene));
+    const rightBottles = scenes.map(scene => $('.bottle-right', scene));
+    const signatures = scenes.map(scene => $('.scene-signature', scene));
+    const slices = scenes.map(scene => $('.scene-slice', scene));
+    const ghosts = scenes.map(scene => $('.hero-ghost', scene));
+    const sceneButtons = $$('[data-scene-jump]');
+    const progressBar = $('.hero-progress span');
     let x = p < .19 ? 0 : p < .36 ? (p - .19) / .17 : p < .64 ? 1 : p < .81 ? 1 + (p - .64) / .17 : 2;
     if (reducedMotion.matches) x = 0;
     const selected = Math.round(x);
@@ -101,18 +103,16 @@
       if (weight < .001) return;
       const drift = Math.sin(p * Math.PI * 2) * (geometry.compact ? 5 : 10);
       const copyOpacity = motion ? String(clamp((linear - .45) / .55)) : '1';
-      sceneCopies[i].style.opacity = copyOpacity;
-      sceneCopies[i].style.transform = motion ? `translate3d(0,${-delta * 24}px,0)` : '';
-      signatures[i].style.opacity = copyOpacity;
-      signatures[i].style.transform = motion ? `translate3d(0,${delta * 12}px,0)` : '';
-      bottleStages[i].style.transform = motion ? `translate3d(${delta * (geometry.compact ? -18 : -42)}px,${Math.abs(delta) * 12}px,0) rotate(${delta * -3}deg)` : '';
-      primaryBottles[i].style.transform = motion ? `translate3d(0,${-drift}px,0) rotate(${-11 + delta * 13 + drift * .12}deg)` : '';
-      leftBottles[i].style.transform = motion ? `translate3d(${-delta * 13}px,${drift * .65}px,0) rotate(${-25 - delta * 12}deg)` : '';
-      rightBottles[i].style.transform = motion ? `translate3d(${delta * 13}px,${drift * -.5}px,0) rotate(${16 + delta * 14}deg)` : '';
-      ghosts[i].style.transform = motion ? `translate3d(${delta * -80 + drift}px,0,0)` : '';
-      slices[i].style.transform = `translate3d(${motion ? delta * -40 : 0}px,0,0) skewX(${geometry.compact ? -22 : -18}deg)`;
+      if (sceneCopies[i]) { sceneCopies[i].style.opacity = copyOpacity; sceneCopies[i].style.transform = motion ? `translate3d(0,${-delta * 24}px,0)` : ''; }
+      if (signatures[i]) { signatures[i].style.opacity = copyOpacity; signatures[i].style.transform = motion ? `translate3d(0,${delta * 12}px,0)` : ''; }
+      if (bottleStages[i]) bottleStages[i].style.transform = motion ? `translate3d(${delta * (geometry.compact ? -18 : -42)}px,${Math.abs(delta) * 12}px,0) rotate(${delta * -3}deg)` : '';
+      if (primaryBottles[i]) primaryBottles[i].style.transform = motion ? `translate3d(0,${-drift}px,0) rotate(${-11 + delta * 13 + drift * .12}deg)` : '';
+      if (leftBottles[i]) leftBottles[i].style.transform = motion ? `translate3d(${-delta * 13}px,${drift * .65}px,0) rotate(${-25 - delta * 12}deg)` : '';
+      if (rightBottles[i]) rightBottles[i].style.transform = motion ? `translate3d(${delta * 13}px,${drift * -.5}px,0) rotate(${16 + delta * 14}deg)` : '';
+      if (ghosts[i]) ghosts[i].style.transform = motion ? `translate3d(${delta * -80 + drift}px,0,0)` : '';
+      if (slices[i]) slices[i].style.transform = `translate3d(${motion ? delta * -40 : 0}px,0,0) skewX(${geometry.compact ? -22 : -18}deg)`;
     });
-    progressBar.style.transform = `scaleX(${p})`;
+    if (progressBar) progressBar.style.transform = `scaleX(${p})`;
     if (selected !== active) {
       active = selected;
       sceneButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
@@ -135,23 +135,25 @@
   }
   function requestPaint() { if (!frame) frame = requestAnimationFrame(tick); }
   function onScroll() {
-    target = reducedMotion.matches ? 0 : clamp((window.scrollY - geometry.top) / geometry.distance);
-    inHero = window.scrollY >= geometry.top - window.innerHeight && window.scrollY <= geometry.top + geometry.height;
+    if (hasScenes) {
+      target = reducedMotion.matches ? 0 : clamp((window.scrollY - geometry.top) / geometry.distance);
+      inHero = window.scrollY >= geometry.top - window.innerHeight && window.scrollY <= geometry.top + geometry.height;
+    }
     if (stickyBuy) {
-      const visible = geometry.compact && window.scrollY >= geometry.top + geometry.height;
+      const visible = geometry.compact && window.scrollY > 420;
       stickyBuy.classList.toggle('is-visible', visible);
       stickyBuy.inert = !visible;
       stickyBuy.tabIndex = visible ? 0 : -1;
       stickyBuy.setAttribute('aria-hidden', String(!visible));
     }
-    requestPaint();
+    if (hasScenes) requestPaint();
   }
   window.addEventListener('scroll', onScroll, {passive: true});
   window.addEventListener('resize', measure, {passive: true});
   window.addEventListener('pageshow', event => { if (event.persisted) finishIntro(); measure(); current = target; paint(current); });
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+  if (hasScenes && 'ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
   document.fonts?.ready.then(measure);
-  sceneButtons.forEach(button => button.addEventListener('click', () => {
+  $$('[data-scene-jump]').forEach(button => button.addEventListener('click', () => {
     const index = Number(button.dataset.sceneJump);
     window.scrollTo({top: geometry.top + geometry.distance * index / 2, behavior: motion ? 'smooth' : 'instant'});
   }));
