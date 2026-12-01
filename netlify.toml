@@ -1,6 +1,5 @@
 [build]
   publish = "."
-  command = "echo 'Static site - no build'"
 
 [[redirects]]
   from = "/*"
